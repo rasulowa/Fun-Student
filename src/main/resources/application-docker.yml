@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres}:${DB_PORT:5432}/${DB_NAME:students}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USER:student}
+    password: ${DB_PASSWORD:student}
+
+logging:
+  level:
+    com.example.student: INFO

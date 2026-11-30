@@ -7,7 +7,10 @@
 
 * **Backend:** Java 21, Spring Boot 4.0.8, Spring Security (JWT), Spring Data JPA, Hibernate.
 * **Frontend:** HTML5, CSS3, Vanilla JavaScript.
-* **База данных:** H2 (встроенная, для легкого запуска без установки PostgreSQL).
+* **База данных:** PostgreSQL (Docker) / H2 (локально, в памяти).
+* **Миграции:** Flyway (`src/main/resources/db/migration`).
+* **Логирование:** SLF4J + Logback (`logback-spring.xml`).
+* **Docker:** Dockerfile + docker-compose.
 * **Сборка:** Maven (с использованием Maven Wrapper).
 * **Библиотеки:** Lombok, JJWT.
 
@@ -43,3 +46,21 @@ cd Fun-Student
 
 http://localhost:8080
 
+
+
+## 🐳 Запуск в Docker (PostgreSQL + миграции)
+
+```bash
+cp .env.example .env     # опционально, иначе используются значения по умолчанию
+docker compose up --build
+```
+
+Приложение: http://localhost:8080. При старте Flyway сам применяет миграции к пустой базе.
+Логи: `docker compose logs -f app`, файлы — в volume `applogs` (`/app/logs`).
+Остановить: `docker compose down` (добавьте `-v`, чтобы удалить данные БД).
+
+## 🗄 Миграции
+
+Файлы лежат в `src/main/resources/db/migration` и называются `V<версия>__<описание>.sql`.
+Применённые миграции **нельзя править** — для изменений схемы создавайте новый файл (`V3__...sql`).
+Hibernate схему не меняет (`ddl-auto: none`).

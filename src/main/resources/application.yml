@@ -6,13 +6,27 @@ spring:
     allow-circular-references: true
   application:
     name: student
-  jpa:
-    hibernate:
-      ddl-auto: update
-    show-sql: true
-    database-platform: org.hibernate.dialect.H2Dialect
   datasource:
+    # По умолчанию — H2 в памяти (локальный запуск без установки БД).
+    # В Docker подключается профиль "docker" -> PostgreSQL (см. application-docker.yml)
     url: jdbc:h2:mem:students_db;DB_CLOSE_DELAY=-1
     driver-class-name: org.h2.Driver
     username: sa
-    password: 
+    password:
+  jpa:
+    hibernate:
+      # Схемой управляет Flyway, Hibernate её не трогает
+      ddl-auto: none
+    show-sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # Для пустой БД baseline не нужен; включайте только при подключении к уже существующей схеме
+    baseline-on-migrate: false
+
+logging:
+  level:
+    root: INFO
+    com.example.student: DEBUG
+    org.flywaydb: INFO
+    # Чтобы увидеть SQL: org.hibernate.SQL: DEBUG

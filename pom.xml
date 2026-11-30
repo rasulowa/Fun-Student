@@ -59,6 +59,17 @@
 			<scope>runtime</scope>
 		</dependency>
 
+		<!-- Flyway: миграции схемы БД (в Spring Boot 4 нужен именно starter) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-flyway</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.flywaydb</groupId>
+			<artifactId>flyway-database-postgresql</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
 		<!-- База данных H2 для локального запуска без установки PostgreSQL -->
 		<dependency>
 			<groupId>com.h2database</groupId>
