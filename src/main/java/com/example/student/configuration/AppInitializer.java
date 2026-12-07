@@ -24,6 +24,7 @@ public class AppInitializer {
 
     @PostConstruct
     public void init() {
+        log.info("Инициализация начальных пользователей");
         createUserIfNotExists("superadmin@example.com", "superAdmin", Set.of(Role.SUPER_ADMIN));
         createUserIfNotExists("admin@example.com", "admin", Set.of(Role.ADMIN));
         createUserIfNotExists("teacher@example.com", "teacher", Set.of(Role.TEACHER));
