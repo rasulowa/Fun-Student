@@ -5,6 +5,9 @@ import com.example.student.dto.LoginRequest;
 import com.example.student.model.Role;
 import com.example.student.security.JwtService;
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -22,12 +25,15 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Slf4j
+@Tag(name = "Вход")
 @RestController
 @RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
 public class AuthController {
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
+    @Operation(summary = "Вход по email и паролю, возвращает JWT")
+    @SecurityRequirements // для входа токен не нужен
     @PostMapping("/login")
     public AuthResponse login(@RequestBody @Valid LoginRequest request) {
         Authentication authentication;
