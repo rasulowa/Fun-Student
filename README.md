@@ -59,6 +59,16 @@ docker compose up --build
 Логи: `docker compose logs -f app`, файлы — в volume `applogs` (`/app/logs`).
 Остановить: `docker compose down` (добавьте `-v`, чтобы удалить данные БД).
 
+## 📘 Swagger
+
+После запуска откройте http://localhost:8080/swagger-ui.html.
+
+1. Выполните `POST /api/v1/auth/login`.
+2. Скопируйте `token` из ответа.
+3. Нажмите **Authorize** и вставьте его (без слова `Bearer`).
+
+Описание API в JSON: http://localhost:8080/v3/api-docs.
+
 ## 🗄 Миграции
 
 Файлы лежат в `src/main/resources/db/migration` и называются `V<версия>__<описание>.sql`.
