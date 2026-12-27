@@ -66,6 +66,14 @@ class ApplicationIntegrationTest {
     }
 
     @Test
+    void swaggerDescribesApiWithJwt() throws Exception {
+        mockMvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.components.securitySchemes.bearerAuth.scheme").value("bearer"))
+                .andExpect(jsonPath("$.paths['/api/v1/auth/login']").exists());
+    }
+
+    @Test
     void studentsEndpointRequiresToken() throws Exception {
         mockMvc.perform(get("/api/v1/student"))
                 .andExpect(status().is4xxClientError());
